@@ -41,8 +41,11 @@ body {
     font-family: "DeterminationMono", 'Lucida Sans', Geneva, Verdana, sans-serif;
     color: #ffffff;
     min-height: 100vh;
-    padding: 24px 16px 48px;
+    padding: 0;
+    margin: 0;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Deltarune Dark World Looping Battle Grid */
@@ -115,27 +118,29 @@ body {
 /* Header */
 header,
 .site-header {
-    position: relative;
-    text-align: center;
-    margin-bottom: 24px;
     width: 100%;
-    min-height: 50px;
+    background-color: #000000;
+    border-bottom: 4px solid yellowgreen;
+    box-shadow: 0 4px 14px rgba(173, 255, 47, 0.2);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 100;
+    margin-bottom: 0;
 }
 
 /* Mateo Adora Brand in Header */
 .brand {
-    position: absolute;
-    left: 1px;
-    top: 10%;
-    transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     text-decoration: none;
-    z-index: 5;
+    position: static;
+    transform: none;
+    flex-shrink: 0;
 }
 
 .brand-icon {
@@ -143,15 +148,15 @@ header,
     height: auto;
     object-fit: contain;
     image-rendering: pixelated;
-    filter: drop-shadow(0 0 6px rgba(173, 255, 47, 0.5));
+    filter: drop-shadow(0 0 6px rgba(173, 255, 47, 0.4));
 }
 
 .brand-name {
     font-family: "DeterminationMono", monospace, sans-serif;
     font-size: clamp(20px, 2.5vw, 26px);
-    color: greenyellow;
+    color: #ffffff;
     letter-spacing: 2px;
-    text-shadow: 2px 2px 0 #000000, 0 0 10px rgba(173, 255, 47, 0.4);
+    text-shadow: 2px 2px 0 #000000, 0 0 8px rgba(255, 255, 255, 0.2);
     white-space: nowrap;
 }
 
@@ -173,27 +178,39 @@ header h1.Header {
     text-shadow: 2px 2px 0 #000000, 0 0 12px rgba(173, 255, 47, 0.4);
 }
 
+header a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
 .deltarune {
     display: block;
-    margin: 0 auto;
-    width: 100%;
-    min-width: 260px;
-    max-width: 450px;
-    height: auto;
+    height: 42px;
+    width: auto;
+    max-width: 280px;
     image-rendering: pixelated;
     mix-blend-mode: screen;
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
+.deltarune:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(173, 255, 47, 0.6));
+}
+
 /* Page Layout */
 .page {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: row-reverse;
     justify-content: center;
     align-items: flex-start;
     gap: 28px;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 32px auto 0;
+    padding: 0 16px;
     width: 100%;
 }
 
@@ -417,23 +434,92 @@ header h1.Header {
     border: none;
 }
 
+/* Footer */
+.site-footer {
+    width: 100%;
+    background-color: #000000;
+    border-top: 4px solid yellowgreen;
+    box-shadow: 0 -4px 14px rgba(173, 255, 47, 0.2);
+    margin-top: 48px;
+    padding: 32px 32px 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 100;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.footer-bio {
+    font-family: "DeterminationMono", monospace, sans-serif;
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 28px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(173, 255, 47, 0.25);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-family: "DeterminationMono", monospace, sans-serif;
+    font-size: 14px;
+    color: #777777;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
 /* Responsive Design */
 @media (max-width: 850px) {
 
     header,
     .site-header {
-        flex-direction: column;
-        gap: 12px;
+        padding: 12px 20px;
+        flex-direction: row;
+        justify-content: space-between;
     }
 
     .brand {
         position: static;
         transform: none;
-        justify-content: center;
-        margin-bottom: 6px;
+        margin-bottom: 0;
+    }
+
+    .brand-icon {
+        width: 28px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .deltarune {
+        height: 28px;
+        max-width: 160px;
+        width: auto;
     }
 
     .page {
+        margin: 24px auto 0;
         flex-direction: column;
         align-items: center;
         gap: 22px;
@@ -461,23 +547,57 @@ header h1.Header {
         padding: 20px 14px;
     }
 
-    .deltarune {
-        width: 60%;
+    .site-footer {
+        padding: 24px 20px 18px;
+        margin-top: 36px;
+    }
+
+    .footer-bio {
+        font-size: 14px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
     }
 }
 
 @media (max-width: 540px) {
     body {
-        padding: 16px 8px;
+        padding: 0;
     }
 
-    .portfolio-title,
-    header h1.Header {
-        font-size: 32px;
+    header,
+    .site-header {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 24px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+        letter-spacing: 0.5px;
     }
 
     .deltarune {
-        width: 85%;
+        height: 28px;
+        max-width: 160px;
+        width: auto;
+    }
+
+    .site-footer {
+        padding: 20px 14px 16px;
+    }
+
+    .page {
+        padding: 0 10px;
+        margin: 20px auto 0;
     }
 
     .boxback {
